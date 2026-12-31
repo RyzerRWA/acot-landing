@@ -1,0 +1,22 @@
+# On acot-web (~/acot-landing):  docker compose up -d --build
+# Joins the ACOT-AE project's network so its Caddy (~/acot/Caddyfile) can proxy
+# ai.askacot.ai -> landing:3000. No ports are published on the host.
+services:
+  landing:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://stage.askacot.ai}
+    image: acot-landing:latest
+    container_name: acot-landing
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    networks: [acot_default]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  acot_default:
+    external: true

@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "standalone",
+  // self-contained server for the acot-web VM: node .next/standalone/server.js
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

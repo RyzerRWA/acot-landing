@@ -34,3 +34,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Deploy (acot-web VM, me-central1-a)
+
+Runs as container `acot-landing` beside the ACOT-AE site, behind its Caddy (`~/acot/Caddyfile`, block `ai.askacot.ai`).
+
+```bash
+tar --exclude=node_modules --exclude=.next --exclude=.git --exclude=docs -czf /tmp/acot-landing.tgz .
+gcloud compute scp /tmp/acot-landing.tgz acot-web:~/acot-landing.tgz --zone me-central1-a
+gcloud compute ssh acot-web --zone me-central1-a --command 'tar -xzf ~/acot-landing.tgz -C ~/acot-landing && cd ~/acot-landing && sudo docker compose up -d --build'
+```
+
+Caddy's bind-mounted Caddyfile can go stale after edits on the host: load changes with
+`sudo docker cp ~/acot/Caddyfile acot-caddy:/tmp/Caddyfile && sudo docker exec acot-caddy caddy reload --config /tmp/Caddyfile --adapter caddyfile`.
