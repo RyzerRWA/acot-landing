@@ -10,15 +10,14 @@ import { useEffect, useRef } from "react";
 //   0.58 research labels draw in · 0.80 DLD stats band rises and counts up.
 
 const labels = [
-  { n: "01", kind: "Transaction intelligence", q: "What actually sold?", s: 0.58, side: "left", pos: "right-[5%] top-[55%] md:right-auto md:left-[71%] md:top-[22%]" },
-  { n: "02", kind: "Rental intelligence", q: "What are tenants paying?", s: 0.65, side: "right", pos: "right-[5%] top-[63%] md:right-[32%] md:top-[42%]" },
-  { n: "03", kind: "Project intelligence", q: "What is being delivered?", s: 0.72, side: "left", pos: "right-[5%] top-[71%] md:right-auto md:left-[71%] md:top-[60%]" },
+  { n: "01", kind: "Transaction data", q: "What actually sold?", s: 0.58, side: "left", pos: "right-[5%] top-[55%] md:right-auto md:left-[71%] md:top-[22%]" },
+  { n: "02", kind: "Rental data", q: "What are tenants paying?", s: 0.65, side: "right", pos: "right-[5%] top-[63%] md:right-[32%] md:top-[42%]" },
+  { n: "03", kind: "Project data", q: "What is being handed over?", s: 0.72, side: "left", pos: "right-[5%] top-[71%] md:right-auto md:left-[71%] md:top-[60%]" },
 ];
 
 const stats = [
-  { value: 917, format: (n: number) => `AED ${Math.round(n)}B`, label: "Total real estate transaction value" },
-  { value: 270328, format: (n: number) => Math.round(n).toLocaleString("en-US"), label: "Registered real estate transactions" },
-  { value: 2025, format: (n: number) => String(Math.round(n)), label: "Full-year Dubai market benchmark" },
+  { value: "AED 917B", label: "Value of all DLD transactions in 2025: sales, mortgages and gifts" },
+  { value: "270,328", label: "Registered real estate transactions (full year 2025)" },
 ];
 
 const STATS_AT = 0.8;
@@ -30,7 +29,6 @@ export default function Skyline() {
 
   useEffect(() => {
     const section = ref.current!;
-    const counters = [...section.querySelectorAll<HTMLElement>("[data-count]")];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let current = 0;
     let frame = 0;
@@ -43,10 +41,6 @@ export default function Skyline() {
 
     const render = () => {
       section.style.setProperty("--p", current.toFixed(4));
-      const t = Math.min(Math.max((current - STATS_AT - 0.04) / 0.12, 0), 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      // the year counts 2000 → 2025; the others count up from zero
-      counters.forEach((el, i) => (el.textContent = stats[i].format(i === 2 ? 2000 + 25 * eased : stats[i].value * eased)));
     };
 
     // Ease --p toward the scroll position each frame: scrubbed but buttery, never jumpy.
@@ -149,18 +143,18 @@ export default function Skyline() {
         {/* copy: wipes in line by line */}
         <div className="relative z-10 px-6 pt-[14svh] sm:px-10 md:pt-[16svh] lg:px-16">
           <p className="scrub scrub-fade t-eyebrow text-white/80" style={w(0.28, 0.06)}>
-            01 / BEHIND THE SKYLINE
+            OUR DATA
           </p>
-          <h2 className="t-h2 mt-5 [text-shadow:0_2px_24px_rgba(40,25,15,0.35)]">
-            {["Every building", "has a story.", "We read the", "data."].map((line, i) => (
+          <h2 className="t-h2 mt-5 max-w-[14ch] [text-shadow:0_2px_24px_rgba(40,25,15,0.35)]">
+            {["Real sales, rents", "and projects", "behind each Dubai", "community."].map((line, i) => (
               <span key={line} className="scrub scrub-line" style={w(0.32 + i * 0.045, 0.08)}>
                 <span>{line}</span>
               </span>
             ))}
           </h2>
           <p className="scrub scrub-fade t-lead mt-6 max-w-sm text-white/85 max-md:[@media(max-height:720px)]:hidden" style={w(0.5, 0.08)}>
-            Behind Dubai&rsquo;s iconic skyline are real transactions, rental contracts, project records and changing
-            market dynamics. ACOT turns them into research you can actually use.
+            Behind Dubai&rsquo;s skyline are real sales, rental contracts, project records and price and rent trends.
+            AskACOT turns them into clear answers with sources.
           </p>
         </div>
 
@@ -203,31 +197,31 @@ export default function Skyline() {
             <span className="scrub text-ink/60" style={w(0.04, 0.12, { opacity: "calc(1 - var(--e))" })}>
               ↓ SCROLL TO UNCOVER THE MARKET
             </span>
-            <span className="scrub scrub-fade hidden text-ink/60 sm:block" style={w(0.76, 0.06)}>
-              ILLUSTRATIVE DUBAI SKYLINE / ACOT RESEARCH LAYERS
+            <span className="scrub scrub-fade hidden rounded-full bg-white/80 px-2.5 py-0.5 text-ink/80 backdrop-blur sm:block" style={w(0.76, 0.06)}>
+              Illustration only
             </span>
           </div>
           <div
             className="scrub bg-night/95 px-6 py-5 backdrop-blur sm:px-10 sm:py-7 lg:px-16"
             style={w(STATS_AT, 0.08, { transform: "translateY(calc((1 - var(--e)) * 105%))" })}
           >
-            <dl className="grid grid-cols-3">
-              {stats.map((s, i) => (
-                <div key={s.label} className="border-l border-white/15 px-3 first:border-l-0 first:pl-0 sm:px-8">
+            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-0">
+              {stats.map((s) => (
+                <div key={s.label} className="sm:border-l sm:border-white/15 sm:px-8 sm:first:border-l-0 sm:first:pl-0">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd data-count={i} className="text-lg font-medium tracking-[-0.03em] tabular-nums sm:text-3xl md:text-4xl">
-                    {s.format(i === 2 ? 2000 : 0)}
+                  <dd className="text-xl font-medium tracking-[-0.03em] tabular-nums sm:text-3xl md:text-4xl">
+                    {s.value}
                   </dd>
-                  <dd className="mt-1 text-[11px] leading-snug text-white/60 sm:text-xs">{s.label}</dd>
+                  <dd className="mt-1 text-[11px] leading-snug text-white/65 sm:text-xs">{s.label}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-[11px] text-white/45 sm:mt-5">
+            <p className="mt-4 text-[11px] text-white/50 sm:mt-5">
               Source:{" "}
               <a href="https://dubailand.gov.ae" target="_blank" rel="noreferrer" className="underline underline-offset-2">
                 Dubai Land Department &mdash; Annual Data Review 2025
               </a>
-              . Market usage metrics.
+              . Data last updated 21 Dec 2026.
             </p>
           </div>
         </div>

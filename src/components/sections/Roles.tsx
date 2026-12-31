@@ -9,37 +9,45 @@ import {
   Layers,
   Play,
 } from "lucide-react";
-import { APP_URL } from "@/lib/site";
+import { APP_URL, SIGNUP_URL } from "@/lib/site";
 
-// Board section 07: "Built for your role" + the closing "Ask ACOT" call to action, in one rounded
+// Board section 07: "Built for your role" + the closing "AskACOT" call to action, in one rounded
 // card on the cream page.
 // the generated skyline loop (public/roles/skyline.mp4) sits behind it.
 // Entrances use the shared in-view classes (c-wipe, c-rise, c-fade, c-sheen) gated by [data-in].
 
 const ROLES = [
   {
+    id: "role-buyers",
     icon: House,
     title: "Buyers",
-    body: "Find the right property with verified prices and projects.",
+    body: "See what similar homes sold for before you offer.",
+    cta: "See buyer tools",
     href: "#buyers",
   },
   {
+    id: "role-investors",
     icon: ChartNoAxesColumn,
     title: "Investors",
-    body: "Analyse yields, demand and market trends for higher returns.",
+    body: "Compare gross yields, community by community.",
+    cta: "See yield data",
     href: "#research",
   },
   {
+    id: "role-brokers",
     icon: Handshake,
     title: "Brokers",
-    body: "Get data-backed insights and answer clients with confidence.",
-    href: `${APP_URL}/signup`,
+    body: "Get investor leads and track your deals in one CRM.",
+    cta: "Join as a broker",
+    href: SIGNUP_URL,
   },
   {
+    id: "role-agencies",
     icon: Layers,
     title: "Agencies",
-    body: "Empower your team with reliable, source-linked intelligence.",
-    href: `${APP_URL}/signup`,
+    body: "One plan for your brokerage, with seats for your brokers.",
+    cta: "Create agency account",
+    href: SIGNUP_URL,
   },
 ];
 
@@ -106,25 +114,33 @@ export default function Roles() {
 
           <ul className="mt-12 grid gap-3 text-left sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-4">
             {ROLES.map((r, i) => (
-              <li key={r.title} className="c-rise" style={d(0.45 + i * 0.08)}>
+              <li
+                key={r.title}
+                id={r.id}
+                className="c-rise scroll-mt-24"
+                style={d(0.45 + i * 0.08)}
+              >
                 <a
                   href={r.href}
-                  className="group flex h-full items-start gap-4 rounded-3xl border border-white/80 bg-white/65 p-5 shadow-[0_18px_40px_-28px_rgba(111,75,57,0.45)] backdrop-blur-md transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white/85 hover:shadow-[0_26px_50px_-28px_rgba(111,75,57,0.55)] md:p-6"
+                  className="group flex h-full flex-col justify-between gap-4 rounded-3xl border border-white/80 bg-white/65 p-5 shadow-[0_18px_40px_-28px_rgba(111,75,57,0.45)] backdrop-blur-md transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white/85 hover:shadow-[0_26px_50px_-28px_rgba(111,75,57,0.55)] md:p-6"
                 >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#f7f3ec] text-brown transition-colors duration-300 group-hover:bg-brown group-hover:text-cream">
-                    <r.icon className="size-6" strokeWidth={1.5} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center justify-between gap-3">
-                      <span className="text-[19px] font-semibold tracking-tight text-ink">
+                  <div className="flex items-start gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#f7f3ec] text-brown transition-colors duration-300 group-hover:bg-brown group-hover:text-cream">
+                      <r.icon className="size-6" strokeWidth={1.5} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[19px] font-semibold tracking-tight text-ink">
                         {r.title}
                       </span>
-                      <span className="grid size-8 place-items-center rounded-full border border-brown/15 bg-white text-brown transition-transform duration-300 group-hover:translate-x-1">
-                        <ArrowRight className="size-4" />
+                      <span className="mt-1.5 block text-[14px] leading-relaxed text-ink/65">
+                        {r.body}
                       </span>
                     </span>
-                    <span className="mt-1.5 block text-[14px] leading-relaxed text-ink/65">
-                      {r.body}
+                  </div>
+                  <span className="flex items-center justify-between border-t border-brown/10 pt-3.5 text-[13px] font-medium text-brown">
+                    {r.cta}
+                    <span className="grid size-7 place-items-center rounded-full border border-brown/15 bg-white text-brown transition-transform duration-300 group-hover:translate-x-1">
+                      <ArrowRight className="size-3.5" />
                     </span>
                   </span>
                 </a>
@@ -139,18 +155,18 @@ export default function Roles() {
             Before you buy. Before you invest.{" "}
             <em
               className="c-paint not-italic"
-              data-text="Ask ACOT."
+              data-text="AskACOT."
               style={d(0.95)}
             >
-              Ask ACOT.
+              AskACOT.
             </em>
           </h3>
           <p
             className="c-fade t-lead mx-auto mt-4 max-w-xl text-ink/65"
             style={d(0.9)}
           >
-            Dubai property intelligence, grounded in official data and built for
-            real decisions.
+            Sale prices, rents and gross yields for Dubai, grounded in DLD
+            records and market data.
           </p>
 
           <div
@@ -162,7 +178,7 @@ export default function Roles() {
               className="c-sheen group inline-flex items-center gap-3 rounded-full bg-brown py-4 pl-8 pr-7 text-[16px] font-medium text-cream shadow-[0_14px_30px_-12px_rgba(111,75,57,0.6)] transition-colors hover:bg-brown-dark"
               style={d(1)}
             >
-              Ask ACOT
+              Try 5 questions free
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
@@ -172,7 +188,7 @@ export default function Roles() {
               <span className="grid size-6 place-items-center rounded-full border border-ink/70">
                 <Play className="size-3 translate-x-px fill-current" />
               </span>
-              Explore features
+              See example answers
             </a>
           </div>
 

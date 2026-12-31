@@ -13,6 +13,7 @@ import { ArrowUp, Check, LoaderCircle } from "lucide-react";
 type Tile = { value: string; label: string; tone?: "up" | "down" };
 type Question = {
   chip: string;
+  badge: string;
   ask: string;
   steps: string[];
   verdict: string;
@@ -23,8 +24,9 @@ type Question = {
 
 const QS: Question[] = [
   {
-    chip: "Market this quarter",
-    ask: "How is Dubai's property market really doing this quarter?",
+    chip: "Market in Q3 2026",
+    badge: "DLD records, Q3 2026",
+    ask: "How did Dubai's property market perform in Q3 2026?",
     steps: [
       "Reading Q3 2026 DLD sale registrations",
       "Comparing with Q3 2025",
@@ -34,16 +36,17 @@ const QS: Question[] = [
     verdict:
       "Activity cooled sharply from last year's record, but prices held: the median moved just 1.2%. Developers still drive 7 in 10 sales.",
     tiles: [
-      { value: "AED 1,680", label: "median / sq ft · −1.2% YoY", tone: "down" },
-      { value: "37,502", label: "sales in Q3 · −36.8% YoY", tone: "down" },
-      { value: "69.2%", label: "bought from developers" },
+      { value: "AED 1,680", label: "median price per sq ft · −1.2% YoY", tone: "down" },
+      { value: "37,502", label: "sales in Q3 · 36.8% below the 2025 monthly average", tone: "down" },
+      { value: "69.2%", label: "bought from developers (primary sales)" },
     ],
     chart: "sales",
     source: "DLD records via DXBinteract, Q3 2026",
   },
   {
     chip: "Best rental yields",
-    ask: "Where are apartment rental yields strongest right now?",
+    badge: "Property Monitor, Aug 2026",
+    ask: "Where were apartment rental yields strongest in August 2026?",
     steps: [
       "Loading community gross yields",
       "Ranking apartment communities",
@@ -66,19 +69,20 @@ const QS: Question[] = [
   },
   {
     chip: "Are rents rising?",
+    badge: "Ejari records, Oct 2026",
     ask: "Are Dubai rents still rising?",
     steps: [
-      "Reading Ejari rent contracts",
-      "Separating new leases from renewals",
+      "Reading Ejari tenancy contracts",
+      "Separating new contracts from renewals",
       "Comparing with last year",
       "Writing your brief",
     ],
     verdict:
-      "The market is turning: new-lease rents are easing as new homes are delivered, while renewals keep climbing under the RERA index.",
+      "The market is turning: new-lease rents are easing as new homes are handed over, while renewals keep climbing under the RERA index.",
     tiles: [
-      { value: "−6.3%", label: "new apartment leases, Oct YoY", tone: "down" },
-      { value: "+4.9%", label: "renewals, Oct YoY", tone: "up" },
-      { value: "AED 67,442", label: "median new lease, Oct" },
+      { value: "−6.3%", label: "new Ejari tenancy contracts, October, compared with last year", tone: "down" },
+      { value: "+4.9%", label: "renewals, October, compared with last year", tone: "up" },
+      { value: "AED 67,442", label: "median yearly rent, new contracts (Oct)" },
     ],
     chart: "rents",
     source: "Ejari contracts via DXBinteract, Q3 & Oct 2026",
@@ -304,7 +308,7 @@ export default function ResearchConsole({ active }: { active: boolean }) {
               A
             </span>
             <span className="text-[13px] font-medium text-ink">
-              ACOT Research
+              AskACOT
             </span>
           </div>
           <span className="flex items-center gap-2 rounded-full bg-[#2f8f4e]/10 px-2.5 py-1 text-[11px] font-medium text-[#2f8f4e]">
@@ -312,7 +316,7 @@ export default function ResearchConsole({ active }: { active: boolean }) {
               <span className="absolute inset-0 animate-ping rounded-full bg-[#2f8f4e]/60" />
               <span className="relative size-1.5 rounded-full bg-[#2f8f4e]" />
             </span>
-            Official DLD data
+            {Q.badge}
           </span>
         </div>
 
@@ -379,8 +383,8 @@ export default function ResearchConsole({ active }: { active: boolean }) {
 
             {answer && (
               <div key={`${q}-${run}`}>
-                <p className="g-in flex items-center gap-2 text-[11.5px] text-ink/45">
-                  <Check className="size-3.5 text-[#2f8f4e]" /> Researched in{" "}
+                <p className="g-in flex items-center gap-2 text-[11.5px] text-ink/50">
+                  <Check className="size-3.5 text-[#2f8f4e]" /> Example answer · Researched in{" "}
                   {Q.steps.length} steps
                 </p>
                 <p

@@ -1,12 +1,11 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { APP_URL } from "@/lib/site";
+import { APP_URL, SIGNUP_URL } from "@/lib/site";
 
 const links = [
-  { label: "Why ACOT", href: "#why" },
-  { label: "Explore features", href: "#research" },
-  { label: "For Partners", href: "#roles" },
-  { label: "For Agencies", href: "#roles" },
+  { label: "Our data", href: "#why" },
+  { label: "See example answers", href: "#research" },
+  { label: "For brokers and agencies", href: "#roles" },
 ];
 
 const delay = (s: number) => ({ animationDelay: `${s}s` });
@@ -42,10 +41,10 @@ export default function Navbar() {
             Sign in
           </a>
           <a
-            href={`${APP_URL}/signup`}
+            href={SIGNUP_URL}
             className="inline-flex h-10 items-center gap-1.5 rounded-full bg-brown px-5 text-sm font-medium text-white shadow-[0_4px_14px_rgba(139,95,73,0.28)] transition hover:bg-brown-dark"
           >
-            Join ACOT <ArrowRight className="h-4 w-4" />
+            Create free account <ArrowRight className="h-4 w-4" />
           </a>
         </div>
 
@@ -73,10 +72,10 @@ export default function Navbar() {
               Sign in
             </a>
             <a
-              href={`${APP_URL}/signup`}
+              href={SIGNUP_URL}
               className="mt-1 inline-flex h-10 items-center justify-center gap-1.5 rounded-[11px] bg-brown text-[15px] font-medium text-white"
             >
-              Join ACOT <ArrowRight className="h-4 w-4" />
+              Create free account <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>

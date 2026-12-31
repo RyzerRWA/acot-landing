@@ -6,9 +6,9 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "ACOT AI — Dubai Property Intelligence",
+  title: "AskACOT — Dubai property research",
   description:
-    "Source-grounded answers on Dubai property prices, rental yields, communities and projects, built on official DLD records.",
+    "Sale prices, rents and gross yields for Dubai, with sources. Built on DLD records and market data.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

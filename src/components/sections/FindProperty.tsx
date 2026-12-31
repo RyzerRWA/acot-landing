@@ -22,22 +22,22 @@ const CARDS = [
   {
     icon: ReceiptText,
     title: "Real transaction prices",
-    body: "See what similar properties actually sold for.",
+    body: "Check what homes sold for before you make an offer.",
   },
   {
     icon: BarChart3,
-    title: "Investment returns",
-    body: "Compare rental yields, ROI and long-term upside.",
+    title: "Rental yields",
+    body: "Compare gross rental yields. Net yield is lower after service charges and other costs.",
   },
   {
     icon: MapPin,
-    title: "Best areas to buy",
-    body: "Discover high-performing communities and growth zones.",
+    title: "Compare communities",
+    body: "Compare communities by price per sq ft, rent and gross yield.",
   },
   {
     icon: Layers,
     title: "Compare properties",
-    body: "Evaluate options with market data and expert context.",
+    body: "Compare two properties side by side, ready or off-plan.",
   },
 ];
 
@@ -162,8 +162,9 @@ export default function FindProperty() {
               className="scrub scrub-fade t-lead mt-6 max-w-md text-ink/65"
               style={w(0.24, 0.14)}
             >
-              Go beyond listings. Use verified data and deep market insights to
-              find, compare and buy the right property in Dubai.
+              Check what homes sold for before you make an offer. Compare ready
+              and off-plan communities with payment plans, rents and service
+              charges.
             </p>
           </div>
         </div>
@@ -228,7 +229,7 @@ export default function FindProperty() {
                 href={`${APP_URL}/listings`}
                 className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-brown py-3.5 pl-7 pr-6 text-[15px] font-medium text-cream transition-colors duration-200 hover:bg-brown-dark"
               >
-                Search Dubai Property
+                Sign in to search
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>

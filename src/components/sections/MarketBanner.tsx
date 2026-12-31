@@ -72,15 +72,14 @@ export default function MarketBanner() {
               className="c-fade t-lead mt-6 max-w-md text-white/65"
               style={d(0.8)}
             >
-              Uncover market signals, pricing patterns, yield logic and
-              buyer-ready research — all in one place.
+              See price per sq ft, rents and gross yields in one place.
             </p>
             <a
               href={`${APP_URL}/property-intelligence`}
               className="c-fade c-sheen group mt-9 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_10px_30px_-10px_rgba(255,255,255,0.35)] transition-transform hover:-translate-y-0.5"
               style={d(0.95)}
             >
-              Explore intelligence
+              Compare rental yields
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>

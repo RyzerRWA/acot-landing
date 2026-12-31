@@ -10,9 +10,9 @@ import ResearchConsole from "./ResearchConsole";
 // Behind it, a slow drifting glow and a faint dot grid.
 
 const CHIPS = [
-  { icon: Database, label: ["Official", "DLD Data"] },
-  { icon: BarChart3, label: ["Market", "Intelligence"] },
-  { icon: Sparkles, label: ["Actionable", "Insights"] },
+  { icon: Database, label: ["DLD", "records"] },
+  { icon: BarChart3, label: ["Price and rent", "comparisons"] },
+  { icon: Sparkles, label: ["Sources", "shown"] },
 ];
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
@@ -52,23 +52,23 @@ export default function DeepResearch() {
         {/* Copy */}
         <div>
           <p className="c-wipe t-eyebrow flex items-center gap-4 text-brown">
-            03 / ACOT Deep Research Engine
+            AskACOT
             <span className="h-px w-14 bg-brown/40" />
           </p>
 
           <h2 className="t-h2 mt-6 text-ink">
             <span className="c-rise" style={d(0.1)}>
-              <span>From a simple question</span>
+              <span>Ask one question.</span>
             </span>
             <span className="c-rise" style={d(0.24)}>
               <span>
-                to{" "}
+                Get an answer{" "}
                 <em
                   className="c-paint not-italic"
-                  data-text="deep research."
+                  data-text="with sources."
                   style={d(0.3)}
                 >
-                  deep research.
+                  with sources.
                 </em>
               </span>
             </span>
@@ -78,8 +78,9 @@ export default function DeepResearch() {
             className="c-fade t-lead mt-6 max-w-md text-ink/65"
             style={d(0.5)}
           >
-            Ask anything about Dubai property. ACOT reads official DLD records,
-            compares the market and hands you a clear, sourced brief in seconds.
+            Ask about Dubai property prices, rents or gross yields. AskACOT
+            checks DLD records and market data and shows the source for every
+            figure.
           </p>
 
           <ul className="mt-8 flex flex-wrap items-center gap-y-3">
@@ -106,7 +107,7 @@ export default function DeepResearch() {
             className="c-wipe group mt-9 inline-flex items-center gap-3 rounded-full bg-brown py-3.5 pl-7 pr-6 text-[15px] font-medium text-cream transition-colors hover:bg-brown-dark md:mt-10"
             style={d(0.95)}
           >
-            Ask ACOT
+            Try 5 questions free
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
         </div>
