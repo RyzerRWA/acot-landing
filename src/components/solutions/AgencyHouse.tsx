@@ -38,7 +38,7 @@ export default function AgencyHouse() {
       <div className="sticky top-0 h-svh overflow-hidden">
         <div inert={step > 0} className="absolute inset-x-0 top-[12svh] z-20 px-6 text-center" style={{ opacity: `calc(1 - ${during(0.08, 0.08)})`, transform: `translateY(calc(${during(0.06, 0.16)} * -8svh))` }}>
           <h1 className="e-focus text-[clamp(2.3rem,min(5vw,8.4svh),4.9rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink" style={delay(0.2)}>One plan for the agency. <span className="block text-brown">A seat for each broker.</span></h1>
-          <p className="e-settle-up t-lead mx-auto mt-3 max-w-2xl text-ink/75" style={delay(0.4)}>Your brokers get investor leads and a CRM. You see how the team is doing.</p>
+          <p className="e-settle-up t-lead mx-auto mt-3 max-w-2xl text-ink/75" style={delay(0.4)}>Your brokers get scored leads and a CRM. You see how the team is doing.</p>
           <div className="e-settle-up mt-4 lg:mt-5" style={delay(0.5)}><Cta href={AGENCY_SIGNUP_URL}>Create agency account</Cta></div>
         </div>
 

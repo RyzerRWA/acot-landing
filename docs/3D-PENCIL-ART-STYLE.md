@@ -17,7 +17,7 @@ It is a real model, so it can turn, build itself and split into depth layers. It
 | Arched door and garden | `solutions/door-wall`, `door-leaf`, `door-garden.webp` | Close-up detail, one-point perspective |
 | Building site | `solutions/deal-frame`, `deal-done`, `deal-crane`, `deal-front.webp` | Stages of one model that line up exactly |
 | Agency house | `solutions/house-front`, `house-rooms`, `house-team`, `house-money`, `house-trees.webp` | Cut-away rooms, a front that opens, two washes on one model |
-| Walk past four buildings | `solutions/walk-town`, `walk-front.webp` | Very wide drawing that moves sideways |
+| Agency steps | `solutions/step-add-*`, `step-check-*`, `step-leads-*`, `step-ok-*.webp` | Objects instead of buildings: envelope, licence and lens, phone, stamp. Layers with one moving part each |
 | Cable cars | `solutions/cable-towers`, `cable-cabin.webp` | A small moving piece between two buildings |
 
 Not this style: the glass orb and ring videos. Don't mix them into one picture with pencil art.
@@ -32,6 +32,7 @@ Not this style: the glass orb and ring videos. Don't mix them into one picture w
 6. **Always some planting.** Trees and shrubs at the base, on terraces and on the roof. They soften the straight lines.
 7. **No words or numbers in the art.** Labels are live HTML on top, so they stay sharp, translatable and true.
 8. **A new model for each idea.** Don't reuse the same building in several sections.
+9. **Draw what the words say.** If a step is about a licence or an invite, draw that object, not another building.
 
 ## Colour
 

@@ -19,7 +19,7 @@ const COLUMNS = [
   {
     title: "Solutions",
     links: [
-      ["Investors", "/solutions/investors"],
+      ["Everyone", "/solutions/everyone"],
       ["Brokers", "/solutions/brokers"],
       ["Agencies", "/solutions/agencies"],
     ],

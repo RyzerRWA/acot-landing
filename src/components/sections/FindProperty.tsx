@@ -8,6 +8,8 @@ import {
   MapPin,
   ReceiptText,
 } from "lucide-react";
+import { PhoneFirst } from "@/components/LoopVideo";
+import { scrubber, scrubVideo } from "@/lib/scrub";
 import { APP_URL } from "@/lib/site";
 
 // Board mockup (section 06) + trustflow template, scroll-scrubbed like Skyline. On desktop the
@@ -57,7 +59,7 @@ export default function FindProperty() {
 
   useEffect(() => {
     const section = ref.current!;
-    const v = video.current!;
+    const film = scrubVideo(video.current!, 12);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pinned = matchMedia("(min-width: 768px)");
     let current = 0;
@@ -72,12 +74,10 @@ export default function FindProperty() {
       return Math.min(Math.max(p, 0), 1);
     };
 
+    const move = scrubber(section, "--p");
     const render = () => {
-      section.style.setProperty("--p", current.toFixed(4));
-      if (v.readyState >= 1 && v.duration) {
-        const t = Math.min(current / DRAW_END, 1) * (v.duration - 0.05);
-        if (Math.abs(v.currentTime - t) > 0.04) v.currentTime = t;
-      }
+      move(current);
+      film.to(Math.min(current / DRAW_END, 1));
     };
 
     // Ease --p toward the scroll position each frame: scrubbed but smooth.
@@ -92,11 +92,10 @@ export default function FindProperty() {
 
     current = target();
     render();
-    v.addEventListener("loadedmetadata", render);
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
     return () => {
-      v.removeEventListener("loadedmetadata", render);
+      film.stop();
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
@@ -106,7 +105,7 @@ export default function FindProperty() {
   return (
     <section
       ref={ref}
-      id="investors"
+      id="everyone"
       className="relative bg-[#f7f3ec] md:h-[280svh]"
       style={{ "--p": 0 } as React.CSSProperties}
     >
@@ -119,13 +118,14 @@ export default function FindProperty() {
             style={w(0, 0.85, {
               transform: "scale(calc(1.16 - 0.08 * var(--e)))",
             })}
-            src="/find/sketch-scrub.mp4"
             poster="/find/sketch.webp"
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-hidden
-          />
+          >
+            <PhoneFirst src="/find/sketch-scrub" />
+          </video>
           <div className="absolute inset-0 bg-[#f3ece2] mix-blend-multiply" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,#f7f3ec_80%)] md:bg-[linear-gradient(90deg,transparent_45%,rgba(247,243,236,0.7)_62%,transparent_100%)]" />
         </div>
@@ -137,7 +137,7 @@ export default function FindProperty() {
               className="scrub scrub-fade t-eyebrow flex items-center gap-4 text-brown"
               style={w(0.04, 0.12)}
             >
-              For investors
+              For everyone
               <span
                 className="scrub h-px w-14 origin-left bg-brown/40"
                 style={w(0.08, 0.12, { transform: "scaleX(var(--e))" })}
@@ -172,7 +172,7 @@ export default function FindProperty() {
         {/* Glass panel anchored to the bottom (template), holding the board's cards + journey */}
         <div className="relative mx-auto mt-auto w-full max-w-6xl px-3 pt-10 md:px-6 md:pt-12">
           <div
-            className="scrub rounded-t-[28px] border border-b-0 border-brown/10 bg-white/80 px-4 pt-4 shadow-[0_-20px_60px_-30px_rgba(111,75,57,0.25)] backdrop-blur-md md:px-6 md:pt-6"
+            className="scrub rounded-t-[28px] border border-b-0 border-brown/10 bg-white/95 px-4 pt-4 shadow-[0_-20px_60px_-30px_rgba(111,75,57,0.25)] md:px-6 md:pt-6"
             style={w(0.42, 0.2, {
               transform: "translateY(calc((1 - var(--e)) * 70%))",
               opacity: "calc(0.2 + 0.8 * var(--e))",

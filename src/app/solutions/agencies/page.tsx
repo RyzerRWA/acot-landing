@@ -12,7 +12,7 @@ import { AGENCY_SIGNUP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "ACOT for agencies: one plan, with a seat for each broker",
-  description: "Give your brokers investor leads and a CRM on one plan, and see the team’s leads, deals and commission in one place.",
+  description: "Give your brokers scored leads and a CRM on one plan, and see the team’s leads, deals and commission in one place.",
 };
 
 export default function AgenciesPage() {

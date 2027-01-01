@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
+import { PhoneFirst } from "@/components/LoopVideo";
+import { scrubVideo } from "@/lib/scrub";
 import Scene from "./Scene";
 import { FilmCopy, w } from "./parts";
 
@@ -29,21 +31,17 @@ function Drawing() {
     const v = ref.current!;
     const section = v.closest("section")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const seek = () => {
-      if (!v.duration) return;
-      const t = (reduced ? 1 : Math.min(Number(section.style.getPropertyValue("--p")) / 0.6, 1)) * (v.duration - 0.04);
-      if (Math.abs(v.currentTime - t) > 0.03) v.currentTime = t;
-    };
+    const film = scrubVideo(v, 12);
+    const seek = () => film.to(reduced ? 1 : Math.min(Number(section.dataset.p ?? 0) / 0.6, 1));
     const watch = new MutationObserver(seek);
-    watch.observe(section, { attributeFilter: ["style"] });
-    v.addEventListener("loadedmetadata", seek);
+    watch.observe(section, { attributeFilter: ["data-p"] });
     seek();
     return () => {
       watch.disconnect();
-      v.removeEventListener("loadedmetadata", seek);
+      film.stop();
     };
   }, []);
-  return <video ref={ref} src="/solutions/split-house.mp4" muted playsInline preload="auto" className="size-full" aria-hidden />;
+  return <video ref={ref} muted playsInline preload="metadata" className="size-full" aria-hidden><PhoneFirst src="/solutions/split-house" /></video>;
 }
 
 export default function SaleSplit() {
@@ -63,7 +61,7 @@ export default function SaleSplit() {
 
   return (
     <Scene
-      run={1.3}
+      run={0.85}
       lead={0.7}
       className="bg-[#f3ece2]"
       film={

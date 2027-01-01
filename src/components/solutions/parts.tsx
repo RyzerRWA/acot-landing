@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import LoopVideo, { PhoneFirst } from "@/components/LoopVideo";
 import InView from "./InView";
 
 // Pieces the role pages share. Everything that makes a page its own lives with that page.
@@ -7,14 +8,14 @@ import InView from "./InView";
 export const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 export const delay = (s: number) => ({ animationDelay: `${s}s` });
 
-/** The landing page's glass panel (ResearchConsole). */
+/** The landing page's light panel (ResearchConsole). */
 export const glass =
-  "overflow-hidden rounded-[28px] border border-white/80 bg-white/65 shadow-[0_40px_90px_-40px_rgba(111,75,57,0.45)] backdrop-blur-xl";
+  "overflow-hidden rounded-[28px] border border-white/80 bg-white/75 shadow-[0_40px_90px_-40px_rgba(111,75,57,0.45)]";
 
 const solidButton =
   "group inline-flex items-center justify-center gap-3 sm:whitespace-nowrap rounded-full bg-brown py-3.5 pl-7 pr-6 text-[15px] font-medium text-cream transition-colors hover:bg-brown-dark";
 export const quietButton =
-  "inline-flex items-center justify-center sm:whitespace-nowrap rounded-full border border-brown/15 bg-white/70 px-7 py-3.5 text-[15px] font-medium text-ink backdrop-blur transition-colors hover:bg-white";
+  "inline-flex items-center justify-center sm:whitespace-nowrap rounded-full border border-brown/15 bg-white/90 px-7 py-3.5 text-[15px] font-medium text-ink transition-colors hover:bg-white";
 
 export function Cta({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -65,7 +66,7 @@ export function FilmCopy({ at, lines, light, className = "", children }: { at: n
 }
 
 const ROLES = [
-  ["Investors", "/solutions/investors"],
+  ["Everyone", "/solutions/everyone"],
   ["Brokers", "/solutions/brokers"],
   ["Agencies", "/solutions/agencies"],
 ] as const;
@@ -76,16 +77,12 @@ export function Closing({ role, lines, body, children }: { role: (typeof ROLES)[
     <InView className="px-3 pb-10 pt-4 md:px-5 md:pb-14">
       <div className="relative mx-auto max-w-[1840px] overflow-hidden rounded-[28px] bg-[#f7f2eb] md:rounded-[36px]">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <video
-            src="/roles/skyline.mp4"
+          <LoopVideo
             poster="/roles/skyline.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
             className="absolute bottom-0 left-1/2 w-[190%] max-w-none -translate-x-1/2 sm:w-[130%] md:inset-0 md:left-0 md:h-full md:w-full md:translate-x-0 md:object-cover md:object-bottom"
-          />
+          >
+            <PhoneFirst src="/roles/skyline" />
+          </LoopVideo>
           <div className="absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,#f7f2eb,transparent)] md:hidden" />
         </div>
         <div className="relative mx-auto max-w-4xl px-5 pb-[clamp(240px,34vw,560px)] pt-16 text-center md:px-10 md:pt-24">
@@ -93,10 +90,10 @@ export function Closing({ role, lines, body, children }: { role: (typeof ROLES)[
           <p className="c-fade t-lead mx-auto mt-5 max-w-xl text-ink/65" style={d(0.3)}>{body}</p>
           <div className="c-fade mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={d(0.4)}>{children}</div>
           <p className="c-fade mt-8 text-[14px] text-ink/65" style={d(0.5)}>
-            ACOT is also for{" "}
+            See ACOT for{" "}
             {ROLES.filter(([r]) => r !== role).map(([r, href], i) => (
               <span key={r}>
-                {i > 0 && " and "}
+                {i > 0 && " or for "}
                 <Link href={href} className="font-medium text-brown underline decoration-brown/30 underline-offset-4 hover:decoration-brown">{r.toLowerCase()}</Link>
               </span>
             ))}

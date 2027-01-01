@@ -10,8 +10,8 @@ import { Closing, Cta, d, Title } from "@/components/solutions/parts";
 import { BROKER_SIGNUP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "ACOT for brokers: investor leads and a CRM for Dubai",
-  description: "Claim investor leads that ACOT has scored out of 10, and take each one from first chat to approved sale in one CRM.",
+  title: "ACOT for brokers: scored leads and a CRM for Dubai",
+  description: "Claim leads that ACOT has scored out of 10, and take each one from first chat to approved sale in one CRM.",
 };
 
 export default function BrokersPage() {
@@ -34,7 +34,7 @@ export default function BrokersPage() {
 
       <ShareStreet />
 
-      <Closing role="Brokers" lines={["Your next investor", "may already be asking."]} body="Bring your BRN. ACOT reviews every broker account, then you pick a plan.">
+      <Closing role="Brokers" lines={["Your next client", "may already be asking."]} body="Bring your BRN. ACOT reviews every broker account, then you pick a plan.">
         <Cta href={BROKER_SIGNUP_URL}>Create broker account</Cta>
       </Closing>
       <Footer />

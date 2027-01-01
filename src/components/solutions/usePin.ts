@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { scrubber } from "@/lib/scrub";
 
-/** Progress through a tall section with a sticky stage: --q (0→1) on the section, and the step it is in. */
+/** Progress through a tall section with a sticky stage: --q (0→1) on the pieces that read it, and the step it is in. */
 export function usePin(steps: number) {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
@@ -10,11 +11,12 @@ export function usePin(steps: number) {
   useEffect(() => {
     const el = ref.current!;
     let frame = 0;
+    const move = scrubber(el, "--q");
     const read = () => {
       frame = 0;
-      const q = Math.min(Math.max(-el.getBoundingClientRect().top / (el.offsetHeight - innerHeight), 0), 1);
-      el.style.setProperty("--q", q.toFixed(4));
-      setStep(Math.min(Math.floor(q * steps), steps - 1));
+      const at = Math.min(Math.max(-el.getBoundingClientRect().top / (el.offsetHeight - innerHeight), 0), 1);
+      move(at);
+      setStep(Math.min(Math.floor(at * steps), steps - 1));
     };
     const ask = () => (frame ||= requestAnimationFrame(read));
     read();

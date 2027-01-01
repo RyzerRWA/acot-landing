@@ -139,7 +139,7 @@ function SalesChart() {
   );
 }
 
-/** Gross apartment yield by community, Property Monitor, Aug 2026 (also the investors page). */
+/** Gross apartment yield by community, Property Monitor, Aug 2026 (also the Everyone page). */
 export const YIELDS = [
   ["International City", 8.93],
   ["Dubai Sports City", 7.76],
@@ -257,7 +257,7 @@ function RentsChart() {
 
 const CHARTS = { sales: SalesChart, yields: YieldsChart, rents: RentsChart };
 
-export default function ResearchConsole({ active }: { active: boolean }) {
+export default function ResearchConsole({ active, visible }: { active: boolean; visible: boolean }) {
   const [q, setQ] = useState(0);
   const [run, setRun] = useState(0); // bump to replay the same question
   const [auto, setAuto] = useState(true);
@@ -285,10 +285,15 @@ export default function ResearchConsole({ active }: { active: boolean }) {
       at(t, () => setStep(0));
       for (let i = 1; i <= steps.length; i++) at((t += 650), () => setStep(i));
       at((t += 250), () => setAnswer(true));
-      if (auto) at(t + 8000, () => setQ((x) => (x + 1) % QS.length));
     }
     return () => ids.forEach(clearTimeout);
-  }, [q, run, active, auto]);
+  }, [q, run, active]);
+
+  useEffect(() => {
+    if (!visible || !auto || !answer || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(() => setQ((x) => (x + 1) % QS.length), 7750);
+    return () => clearTimeout(id);
+  }, [visible, auto, answer, q]);
 
   const pick = (i: number) => {
     setAuto(false);
@@ -300,9 +305,9 @@ export default function ResearchConsole({ active }: { active: boolean }) {
   return (
     <div className="relative">
       {/* soft glow behind the glass */}
-      <div className="pointer-events-none absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(60%_50%_at_30%_20%,rgba(255,255,255,0.8),transparent),radial-gradient(50%_60%_at_80%_90%,rgba(190,150,128,0.45),transparent)] blur-2xl" />
+      <div className="pointer-events-none absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(closest-side_at_60%_60%,rgba(190,150,128,0.6)_60%,transparent)]" />
 
-      <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white/60 shadow-[0_40px_90px_-40px_rgba(111,75,57,0.45)] backdrop-blur-xl">
+      <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white/80 shadow-[0_40px_90px_-40px_rgba(111,75,57,0.45)]">
         {/* header */}
         <div className="flex items-center justify-between border-b border-brown/10 px-5 py-3.5 md:px-6">
           <div className="flex items-center gap-2.5">

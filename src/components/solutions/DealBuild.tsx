@@ -7,7 +7,7 @@ import { usePin } from "./usePin";
 // Four drawings of one model: frame, finished, crane and trees, so the crane and trees can move at their own depth.
 
 const STAGES: { name: string; title: string; body: string; facts: [string, string][] }[] = [
-  { name: "New", title: "You claim the lead.", body: "It costs one credit, and the investor stays with you. ACOT sends them your introduction with your licence.", facts: [
+  { name: "New", title: "You claim the lead.", body: "It costs one credit, and the lead stays with you. ACOT sends the person your introduction with your licence.", facts: [
     ["You see", "Their budget, the area they want and what the home is for"],
     ["They have", "7 days to answer you"],
     ["No answer?", "Send a new introduction"],

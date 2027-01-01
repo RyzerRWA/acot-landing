@@ -9,6 +9,7 @@ import {
   Layers,
   Play,
 } from "lucide-react";
+import LoopVideo, { PhoneFirst } from "@/components/LoopVideo";
 import { APP_URL } from "@/lib/site";
 
 // Board section 07: "Built for your role" + the closing "AskACOT" call to action, in one rounded
@@ -18,18 +19,18 @@ import { APP_URL } from "@/lib/site";
 
 const ROLES = [
   {
-    id: "role-investors",
+    id: "role-everyone",
     icon: House,
-    title: "Investors",
+    title: "Everyone",
     body: "Check what homes sold for, and what the rent leaves after costs.",
-    cta: "See investor tools",
-    href: "/solutions/investors",
+    cta: "See tools for everyone",
+    href: "/solutions/everyone",
   },
   {
     id: "role-brokers",
     icon: Handshake,
     title: "Brokers",
-    body: "Get investor leads and track your deals in one CRM.",
+    body: "Get scored leads and track your deals in one CRM.",
     cta: "See broker tools",
     href: "/solutions/brokers",
   },
@@ -73,16 +74,12 @@ export default function Roles() {
         {/* backdrop: generated Dubai skyline loop (public/roles/skyline.mp4, 4:3 ping-pong), anchored to
             the bottom of the card; its sky matches the card colour so the top edge disappears */}
         <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <video
-            src="/roles/skyline.mp4"
+          <LoopVideo
             poster="/roles/skyline.webp"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
             className="absolute bottom-0 left-1/2 w-[190%] max-w-none -translate-x-1/2 sm:w-[130%] md:inset-0 md:left-0 md:h-full md:w-full md:translate-x-0 md:object-cover md:object-bottom"
-          />
+          >
+            <PhoneFirst src="/roles/skyline" />
+          </LoopVideo>
           <div className="absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,#f7f2eb,transparent)] md:hidden" />
         </div>
 
@@ -114,7 +111,7 @@ export default function Roles() {
               >
                 <Link
                   href={r.href}
-                  className="group flex h-full flex-col justify-between gap-4 rounded-3xl border border-white/80 bg-white/65 p-5 shadow-[0_18px_40px_-28px_rgba(111,75,57,0.45)] backdrop-blur-md transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white/85 hover:shadow-[0_26px_50px_-28px_rgba(111,75,57,0.55)] md:p-6"
+                  className="group flex h-full flex-col justify-between gap-4 rounded-3xl border border-white/80 bg-white/90 p-5 shadow-[0_18px_40px_-28px_rgba(111,75,57,0.45)] transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_26px_50px_-28px_rgba(111,75,57,0.55)] md:p-6"
                 >
                   <div className="flex items-start gap-4">
                     <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#f7f3ec] text-brown transition-colors duration-300 group-hover:bg-brown group-hover:text-cream">
@@ -175,7 +172,7 @@ export default function Roles() {
             </a>
             <a
               href="#research"
-              className="inline-flex items-center gap-3 rounded-full border border-brown/15 bg-white/70 py-4 pl-6 pr-7 text-[16px] font-medium text-ink backdrop-blur transition-colors hover:bg-white"
+              className="inline-flex items-center gap-3 rounded-full border border-brown/15 bg-white/90 py-4 pl-6 pr-7 text-[16px] font-medium text-ink transition-colors hover:bg-white"
             >
               <span className="grid size-6 place-items-center rounded-full border border-ink/70">
                 <Play className="size-3 translate-x-px fill-current" />

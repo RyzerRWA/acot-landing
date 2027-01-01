@@ -3,7 +3,7 @@ import { BROKER_SIGNUP_URL } from "@/lib/site";
 import { Cta, delay, glass, HeroTitle, w } from "./parts";
 import Scene from "./Scene";
 
-// The rule every ACOT lead follows, as a door: the investor's details stay behind it until they accept the broker
+// The rule every ACOT lead follows, as a door: a person's details stay behind it until they accept the broker
 // (ACOT-BACKEND contact-visibility.pure.ts). Modelled and rendered for this page; the two leaves are real 3D in CSS.
 
 const at = (s: number, len: number) => `clamp(0, calc((var(--p) - ${s}) / ${len}), 1)`;
@@ -28,7 +28,7 @@ export default function BrokerDoor() {
         <div className="relative h-full bg-[linear-gradient(#f3e6d6,#f7f3ec_70%)]">
           {/* what is behind the door */}
           <div className="absolute inset-x-0 bottom-[min(-14svh,62svh-46vw)] top-[8svh] origin-[50%_72%] will-change-transform" style={{ transform: `scale(calc(1 + ${at(0.4, 0.6)} * 0.16))` }}>
-            <Image src="/solutions/door-garden.webp" alt="" fill sizes="(min-aspect-ratio: 16/10) 100vw, 160vh" loading="eager" className="object-cover object-bottom" />
+            <Image src="/solutions/door-garden.webp" alt="" fill sizes="(max-width: 767px) 90vh, (min-aspect-ratio: 16/10) 100vw, 160vh" loading="eager" className="object-cover object-bottom" />
           </div>
 
           {/* the front of the house: slides to the middle, then you walk through it */}
@@ -36,7 +36,7 @@ export default function BrokerDoor() {
             <div className="absolute inset-0 origin-bottom" style={{ transform: `scale(calc(var(--start) + ${at(0.02, 0.3)} * (1 - var(--start))))` }}>
               <div className="absolute inset-0 origin-[50%_60%] will-change-transform motion-reduce:transform-none!" style={{ "--z": at(0.55, 0.37), transform: "scale(calc(1 + var(--z) * var(--z) * 4.6))", opacity: `calc(1 - ${at(0.86, 0.07)})` } as React.CSSProperties}>
                 <Leaf /><Leaf right />
-                <Image src="/solutions/door-wall.webp" alt="A pencil drawing of a tall arched front door." fill sizes="max(239vh, 142vw)" loading="eager" fetchPriority="high" />
+                <Image src="/solutions/door-wall.webp" alt="A pencil drawing of a tall arched front door." fill sizes="(max-width: 767px) 120vh, max(239vh, 142vw)" loading="eager" fetchPriority="high" />
               </div>
             </div>
           </div>
@@ -57,7 +57,7 @@ export default function BrokerDoor() {
     >
       <div className="h-svh min-h-[600px] px-6 pt-24 sm:px-10 lg:flex lg:flex-col lg:justify-center lg:px-16 lg:pt-10">
         <div className="lg:max-w-[40vw]">
-          <HeroTitle small lines={["Meet investors who", "are ready to talk."]} />
+          <HeroTitle small lines={["Meet people who", "are ready to talk."]} />
           <p className="e-settle-up t-lead mt-4 max-w-md text-ink/75 lg:mt-5" style={delay(0.4)}>They are already asking ACOT about Dubai property. Claim one, introduce yourself, and run the whole sale in one place.</p>
           <div className="e-settle-up mt-6 lg:mt-8" style={delay(0.5)}><Cta href={BROKER_SIGNUP_URL}>Create broker account</Cta></div>
         </div>

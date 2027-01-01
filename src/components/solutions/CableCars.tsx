@@ -9,7 +9,7 @@ const CABINS = ["Open tasks", "Upcoming meetings", "The chat", "Deals not yet ap
 const Q = "var(--q, 0)";
 const during = (from: number, len: number) => `clamp(0, (${Q} - ${from}) / ${len}, 1)`;
 const size = "max(100vw, 120vh)";
-const LEAVES = "A broker leaves? Their seat is free at once. Their open leads go to the broker you choose, or to you.";
+const LEAVES = "Remove a broker and you choose who gets their open leads. If they leave on their own, the leads come to you. Either way, the seat is free at once.";
 
 export default function CableCars() {
   const { ref } = usePin(1);
@@ -19,7 +19,7 @@ export default function CableCars() {
         <div className="relative z-10 mx-auto max-w-3xl px-6 pt-[7svh] sm:text-center">
           <h2 className="t-h2 text-ink">Move a lead. <span className="block text-brown">The work goes with it.</span></h2>
           <p className="t-lead mt-3 text-ink/75">Someone is away, or has too many? Give the lead to another broker.</p>
-          <p className="t-lead mt-3 text-ink/75 lg:hidden">{LEAVES}</p>
+          <p className="t-lead mt-3 text-pretty text-ink/75 lg:hidden">{LEAVES}</p>
         </div>
 
         <div className="absolute bottom-0 left-1/2 aspect-[2880/1350] w-[max(100vw,120svh)] sm:w-[max(100vw,150svh)] lg:w-[max(100vw,120svh)] -translate-x-1/2">
@@ -27,7 +27,7 @@ export default function CableCars() {
             {CABINS.map((c, i) => (
               <li key={c} className="absolute top-[29.2%] w-[8.4%] -translate-x-1/2 text-center" style={{ left: `${50 + (1.5 - i) * 8.9}%` }}>
                 <Image src="/solutions/cable-cabin.webp" alt="" width={560} height={616} sizes="(min-width: 1024px) 12vw, 110px" className="w-full" />
-                <span className="mx-auto block text-[11.5px] font-semibold leading-tight text-ink lg:text-[15px]">{c}</span>
+                <span className="mx-auto block text-[11.5px] sm:text-[14px] font-semibold leading-tight text-ink lg:text-[15px]">{c}</span>
               </li>
             ))}
           </ul>

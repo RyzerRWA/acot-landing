@@ -20,13 +20,13 @@ const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 export default function DeepResearch() {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
+  const [visible, setVisible] = useState(false); // the console moves to the next question only while someone can see it
 
   useEffect(() => {
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        setInView(true);
+        setVisible(e.isIntersecting);
+        if (e.isIntersecting) setInView(true);
       },
       { threshold: 0.3 },
     );
@@ -43,8 +43,8 @@ export default function DeepResearch() {
     >
       {/* backdrop: drifting glow + dot grid */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="aurora absolute -right-[10%] top-[5%] h-[70%] w-[65%] rounded-full bg-[radial-gradient(closest-side,rgba(255,246,236,0.95),rgba(196,160,138,0.35)_55%,transparent)] blur-3xl" />
-        <div className="aurora absolute -bottom-[20%] left-[20%] h-[55%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgba(139,95,73,0.28),transparent)] blur-3xl [animation-delay:-9s]" />
+        <div className="aurora absolute -right-[10%] top-[5%] h-[70%] w-[65%] rounded-full bg-[radial-gradient(closest-side,rgba(255,246,236,0.95),rgba(196,160,138,0.35)_55%,transparent)]" />
+        <div className="aurora absolute -bottom-[20%] left-[20%] h-[55%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgba(139,95,73,0.28),transparent)] [animation-delay:-9s]" />
         <div className="absolute inset-0 bg-[radial-gradient(rgba(139,95,73,0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(70%_70%_at_70%_50%,#000,transparent)]" />
       </div>
 
@@ -90,7 +90,7 @@ export default function DeepResearch() {
                 className="c-wipe flex w-1/2 items-center gap-3 pr-3 text-[13px] leading-tight text-ink/75 sm:w-auto sm:pr-6 sm:[&:not(:last-child)]:mr-6 sm:[&:not(:last-child)]:border-r sm:[&:not(:last-child)]:border-brown/15"
                 style={d(0.6 + i * 0.1)}
               >
-                <span className="grid size-9 place-items-center rounded-full border border-brown/15 bg-white/55 backdrop-blur">
+                <span className="grid size-9 place-items-center rounded-full border border-brown/15 bg-white/70">
                   <c.icon className="size-4 text-brown" strokeWidth={1.75} />
                 </span>
                 <span>
@@ -114,7 +114,7 @@ export default function DeepResearch() {
 
         {/* Live research console */}
         <div className="c-fade" style={d(0.45)}>
-          <ResearchConsole active={inView} />
+          <ResearchConsole active={inView} visible={visible} />
         </div>
       </div>
     </section>

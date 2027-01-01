@@ -11,7 +11,7 @@ import { Closing, Cta, d, quietButton, Title } from "@/components/solutions/part
 import { APP_URL, INVESTOR_SIGNUP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "ACOT for investors: Dubai prices, rents and net yields",
+  title: "ACOT: Dubai home prices, rents and net yields",
   description: "Check a Dubai asking price, work out what the rent leaves after costs, and follow the projects you save.",
 };
 
@@ -21,7 +21,7 @@ const ALERTS = [
   ["An agent wants to help", "You choose whether to reply"],
 ];
 
-export default function InvestorsPage() {
+export default function EveryonePage() {
   return (
     <main className="bg-cream">
       <Navbar />
@@ -69,7 +69,7 @@ export default function InvestorsPage() {
       </InView>
 
       <div className="h-14 md:h-20" />
-      <Closing role="Investors" lines={["Know the number", "before you buy."]} body="A free account keeps your questions and watches the projects you save.">
+      <Closing role="Everyone" lines={["Know the number", "before you buy."]} body="A free account keeps your questions and watches the projects you save.">
         <Cta href={INVESTOR_SIGNUP_URL}>Create free account</Cta>
         <a href={`${APP_URL}/property-intelligence`} target="_blank" rel="noopener" className={quietButton}>Try 5 questions free</a>
       </Closing>

@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { scrubber } from "@/lib/scrub";
 
 // A pinned, scroll-scrubbed scene. The section is 300svh tall; its inner stage sticks for the
-// middle 200svh while JS eases one number, --p (0→1), toward the scroll position. Every layer is
+// middle 200svh while JS eases one number (0→1) toward the scroll position. Every layer is
 // a .scrub element with its own window [--s, --s + --d] on that timeline (see globals.css):
 //   0.00 towers rise out of the clouds · 0.30 Burj beam draws · 0.30 copy wipes in line by line
 //   0.58 research labels draw in · 0.80 DLD stats band rises and counts up.
@@ -39,9 +40,8 @@ export default function Skyline() {
       return Math.min(Math.max(-r.top / (r.height - innerHeight), 0), 1);
     };
 
-    const render = () => {
-      section.style.setProperty("--p", current.toFixed(4));
-    };
+    const move = scrubber(section, "--p");
+    const render = () => move(current);
 
     // Ease --p toward the scroll position each frame: scrubbed but buttery, never jumpy.
     const tick = () => {
@@ -90,7 +90,6 @@ export default function Skyline() {
           style={w(0.02, 0.36, {
             transform: "translate(var(--x), calc((1 - var(--e)) * 70%)) scale(calc(1.12 - 0.12 * var(--e)))",
             transformOrigin: "50% 100%",
-            filter: "brightness(calc(0.7 + 0.3 * var(--e))) saturate(calc(0.8 + 0.2 * var(--e)))",
           })}
         >
           <Image src="/skyline/skyline.webp" alt="Dubai skyline with the Burj Khalifa at golden hour" fill sizes="(min-width: 768px) 100vw, 180vw" />
@@ -173,7 +172,7 @@ export default function Skyline() {
             <div key={l.n} className={`absolute z-10 flex items-center ${l.pos}`}>
               {l.side === "left" && leader}
               <span
-                className="scrub scrub-fade rounded-xl border border-white/60 bg-white/85 px-3.5 py-2 text-ink shadow-[0_12px_36px_rgba(26,26,46,0.22)] backdrop-blur-md"
+                className="scrub scrub-fade rounded-xl border border-white/60 bg-white/95 px-3.5 py-2 text-ink shadow-[0_12px_36px_rgba(26,26,46,0.22)]"
                 style={w(l.s + 0.03, 0.06)}
               >
                 <span className="block text-[11px] font-semibold tracking-[0.14em] text-ink/50 uppercase">
@@ -197,12 +196,12 @@ export default function Skyline() {
             <span className="scrub text-ink/60" style={w(0.04, 0.12, { opacity: "calc(1 - var(--e))" })}>
               ↓ SCROLL TO UNCOVER THE MARKET
             </span>
-            <span className="scrub scrub-fade hidden rounded-full bg-white/80 px-2.5 py-0.5 text-ink/80 backdrop-blur sm:block" style={w(0.76, 0.06)}>
+            <span className="scrub scrub-fade hidden rounded-full bg-white/90 px-2.5 py-0.5 text-ink/80 sm:block" style={w(0.76, 0.06)}>
               Illustration only
             </span>
           </div>
           <div
-            className="scrub bg-night/95 px-6 py-5 backdrop-blur sm:px-10 sm:py-7 lg:px-16"
+            className="scrub bg-night px-6 py-5 sm:px-10 sm:py-7 lg:px-16"
             style={w(STATS_AT, 0.08, { transform: "translateY(calc((1 - var(--e)) * 105%))" })}
           >
             <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-0">

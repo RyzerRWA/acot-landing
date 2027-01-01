@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { scrubber } from "@/lib/scrub";
 
 /**
  * A film that stays on screen while the page scrolls over it, like Skyline and FindProperty on the landing page.
@@ -24,7 +25,11 @@ export default function Scene({ id, run = 1.5, lead = 0, film, className = "", c
     let frame = 0;
 
     const target = () => Math.min(Math.max((innerHeight * lead - section.getBoundingClientRect().top) / (innerHeight * (run + lead)), 0), 1);
-    const render = () => section.style.setProperty("--p", current.toFixed(4));
+    const move = scrubber(section, "--p");
+    const render = () => {
+      move(current);
+      section.dataset.p = current.toFixed(4); // for a film that is a video (SaleSplit)
+    };
     const tick = () => {
       const goal = target();
       current += (goal - current) * (reduced ? 1 : 0.12);

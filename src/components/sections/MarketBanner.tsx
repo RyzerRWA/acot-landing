@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import LoopVideo from "@/components/LoopVideo";
 import { RING_VIDEO } from "@/lib/media";
 import { APP_URL } from "@/lib/site";
 
@@ -35,15 +36,10 @@ export default function MarketBanner() {
     >
       <div className="relative mx-auto flex min-h-[600px] max-w-[1840px] flex-col overflow-hidden rounded-[28px] bg-black md:min-h-[clamp(420px,56svh,520px)] md:flex-row md:items-center md:rounded-[36px]">
         {/* glass ring: right side on desktop, lower half on mobile */}
-        <video
-          className="c-blur absolute inset-x-0 bottom-0 h-[60%] w-full object-cover [mask-image:linear-gradient(180deg,transparent,#000_35%)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[80%] md:object-[50%_58%] md:[mask-image:linear-gradient(90deg,transparent,#000_40%)]"
-          src={RING_VIDEO}
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden
-        />
+        <div className="c-blur absolute inset-x-0 bottom-0 h-[60%] md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[80%]">
+          <LoopVideo className="h-full w-full object-cover md:object-[50%_58%]" src={RING_VIDEO} />
+          <div className="absolute -inset-px bg-[linear-gradient(180deg,#000,transparent_35%)] md:bg-[linear-gradient(90deg,#000,transparent_40%)]" />
+        </div>
         <div className="pointer-events-none absolute inset-0 bg-black/10" />
 
         <div className="relative w-full px-7 pt-14 md:px-16 md:py-16">

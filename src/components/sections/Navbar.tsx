@@ -56,7 +56,7 @@ export default function Navbar({ light }: { light?: boolean }) {
         <label
           htmlFor={menuId}
           aria-label="Open menu"
-          className="grid h-[38px] w-[38px] cursor-pointer place-items-center rounded-[11px] border border-ink/10 bg-white/60 backdrop-blur lg:hidden"
+          className="grid h-[38px] w-[38px] cursor-pointer place-items-center rounded-[11px] border border-ink/10 bg-white/80 lg:hidden"
         >
           <span className="flex w-[17px] flex-col gap-[5px]">
             <span className="h-[1.5px] bg-ink" />
@@ -67,7 +67,7 @@ export default function Navbar({ light }: { light?: boolean }) {
 
       <div className="sheet lg:hidden">
         <div className="overflow-hidden">
-          <div className="mt-3 flex flex-col gap-1 rounded-2xl border border-ink/10 bg-white/85 p-3 backdrop-blur-xl">
+          <div className="mt-3 flex flex-col gap-1 rounded-2xl border border-ink/10 bg-white p-3">
             {links.map((l) => (
               <Link key={l.label} href={l.href} className="rounded-lg px-3 py-2 text-[15px] text-ink/85">
                 {l.label}

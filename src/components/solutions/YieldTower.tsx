@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { YIELDS } from "@/components/sections/ResearchConsole";
+import { PhoneFirst } from "@/components/LoopVideo";
 import AskForm from "@/components/sections/AskForm";
 import { delay, glass } from "./parts";
 
@@ -44,15 +45,15 @@ export default function YieldTower() {
   return (
     <section className="leave-view relative overflow-hidden bg-[#f3ece2] px-4 pb-4 pt-28 sm:px-6 sm:pb-6 lg:flex lg:min-h-[max(100svh,760px)] lg:flex-col lg:justify-between lg:pt-[max(7.5rem,19svh)]">
       <div className="leave-first relative z-10 px-2 sm:px-4 lg:max-w-[50%] lg:px-10">
-        <h1 className="e-focus text-balance text-[clamp(2.75rem,5.3vw,5.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-ink" style={delay(0.2)}>Same price. <span className="block text-brown">Different rent.</span></h1>
-        <p className="e-settle-up t-lead mt-5 max-w-md text-ink/70" style={delay(0.4)}>Where you buy decides how much rent you get. Ask about any area before you choose.</p>
-        <AskForm placeholder="2-bed rents in JVC" />
+        <h1 className="e-focus text-balance text-[clamp(2.3rem,4.7vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-ink" style={delay(0.2)}>What it sold for. <span className="block text-brown">What it rents for.</span></h1>
+        <p className="e-settle-up t-lead mt-5 max-w-md text-ink/70" style={delay(0.4)}>Ask what homes in Dubai sold for, what they rent for and what is left after costs. Save a project, and ACOT tells you when its median sale price or handover date moves.</p>
+        <AskForm placeholder="What do 2-beds rent for in JVC?" />
         <p className="e-settle-up mt-4 text-[13.5px] text-ink/65" style={delay(0.9)}>5 free questions a day, without an account.</p>
       </div>
 
       <div className="leave-last relative -mb-10 -ml-[calc(14vw+1rem)] aspect-square w-[112vw] sm:mx-auto sm:w-[min(100%,680px)] lg:absolute lg:bottom-[195px] lg:left-[70%] lg:m-0 lg:w-[min(100svh-205px,60vw)] lg:-translate-x-1/2">
         <div className="absolute inset-0 isolate" style={{ "--lit": drawn ? `${100 - y(g)}%` : "0%" } as React.CSSProperties}>
-          <video ref={video} src="/solutions/yield-tower.mp4" poster="/solutions/yield-tower-start.webp" muted playsInline preload="auto" className="size-full" aria-hidden />
+          <video ref={video} poster="/solutions/yield-tower-start.webp" muted playsInline preload="auto" className="size-full" aria-hidden><PhoneFirst src="/solutions/yield-tower" /></video>
           <Image src="/solutions/yield-tower-kept.webp" alt={`A pencil drawing of a tower, coloured blue up to ${aed(g)}, the yearly rent in ${name}.`} fill sizes="(min-width: 1024px) 60vw, 112vw" loading="eager" className={`role-lit ${drawn ? "role-fill" : ""}`} />
           {/* warms the white sheet to the page's paper */}
           <div className="absolute -inset-px bg-[#f3ece2] mix-blend-multiply" />

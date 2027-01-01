@@ -1,4 +1,5 @@
 import AskForm from "./AskForm";
+import LoopVideo from "@/components/LoopVideo";
 import { ORB_VIDEO } from "@/lib/media";
 
 // Board hero: left-aligned headline + search (fastshot entrance), glass orb video on the right (nexa-talent).
@@ -8,18 +9,14 @@ export default function Hero() {
   return (
     <section className="relative flex min-h-svh w-full flex-col overflow-hidden bg-[#f1eff6]">
       {/* orb sits right of the copy on desktop; the video's left edge fades into the page */}
-      <video
-        src={ORB_VIDEO}
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover md:left-[22%] md:w-[100%] md:[mask-image:linear-gradient(90deg,transparent,#000_28%)]"
-      />
+      <div className="pointer-events-none absolute inset-0 md:left-[22%] md:w-full">
+        <LoopVideo src={ORB_VIDEO} autoPlay className="h-full w-full object-cover" />
+        <div className="absolute inset-y-0 -left-px hidden w-[28%] bg-[linear-gradient(90deg,#f1eff6,rgba(241,239,246,0))] md:block" />
+      </div>
 
       <div className="hero-recede relative z-10 flex w-full flex-1 flex-col justify-center px-6 pt-28 pb-16 sm:px-10 lg:px-16">
         <h1
-          className="e-focus t-display max-w-[13ch] text-ink will-change-[transform,opacity,filter]"
+          className="e-focus t-display max-w-[13ch] text-ink"
           style={delay(0.3)}
         >
           Dubai real estate.

@@ -12,7 +12,7 @@ export default function AskForm({ placeholder }: { placeholder: string }) {
       action={`${APP_URL}/property-intelligence`}
       method="get"
       target="_blank"
-      className="e-panel mt-8 flex w-full max-w-[520px] items-center gap-3 rounded-full bg-white/85 py-2 pr-2 pl-5 shadow-[0_18px_50px_rgba(26,26,46,0.12)] ring-1 ring-ink/5 backdrop-blur-xl will-change-[transform,opacity]"
+      className="e-panel mt-8 flex w-full max-w-[520px] items-center gap-3 rounded-full bg-white/95 py-2 pr-2 pl-5 shadow-[0_18px_50px_rgba(26,26,46,0.12)] ring-1 ring-ink/5"
       style={delay(0.62)}
     >
       <Search className="e-populate h-5 w-5 shrink-0 text-ink/70" style={delay(0.88)} aria-hidden />
