@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { RING_VIDEO } from "@/lib/media";
 import { APP_URL } from "@/lib/site";
 
 // Board section 05 + innovation-summit motion: a black rounded banner on the cream page (as on the board), copy left,
 // the template's glass-ring loop on the right (portrait video, cropped, fading into black).
 // Entrances: ring blurs in, headline clips up line by line, rule grows, copy rises, CTA sheens once.
-const VIDEO =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260704_080218_722465a5-cef1-4c6b-976a-948823474a8b.mp4";
-
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
 export default function MarketBanner() {
@@ -39,7 +37,7 @@ export default function MarketBanner() {
         {/* glass ring: right side on desktop, lower half on mobile */}
         <video
           className="c-blur absolute inset-x-0 bottom-0 h-[60%] w-full object-cover [mask-image:linear-gradient(180deg,transparent,#000_35%)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[80%] md:object-[50%_58%] md:[mask-image:linear-gradient(90deg,transparent,#000_40%)]"
-          src={VIDEO}
+          src={RING_VIDEO}
           autoPlay
           muted
           loop
@@ -75,7 +73,7 @@ export default function MarketBanner() {
               See price per sq ft, rents and gross yields in one place.
             </p>
             <a
-              href={`${APP_URL}/property-intelligence`}
+              href={`${APP_URL}/property-intelligence`} target="_blank" rel="noopener"
               className="c-fade c-sheen group mt-9 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_10px_30px_-10px_rgba(255,255,255,0.35)] transition-transform hover:-translate-y-0.5"
               style={d(0.95)}
             >

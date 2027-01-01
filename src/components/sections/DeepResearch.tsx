@@ -103,7 +103,7 @@ export default function DeepResearch() {
           </ul>
 
           <a
-            href={`${APP_URL}/property-intelligence`}
+            href={`${APP_URL}/property-intelligence`} target="_blank" rel="noopener"
             className="c-wipe group mt-9 inline-flex items-center gap-3 rounded-full bg-brown py-3.5 pl-7 pr-6 text-[15px] font-medium text-cream transition-colors hover:bg-brown-dark md:mt-10"
             style={d(0.95)}
           >

@@ -139,17 +139,19 @@ function SalesChart() {
   );
 }
 
+/** Gross apartment yield by community, Property Monitor, Aug 2026 (also the investors page). */
+export const YIELDS = [
+  ["International City", 8.93],
+  ["Dubai Sports City", 7.76],
+  ["Dubai South", 7.21],
+  ["Arjan", 6.95],
+  ["JLT", 6.58],
+  ["Dubai Marina", 5.51],
+  ["Downtown", 5.1],
+  ["Palm Jumeirah", 4.58],
+] as const;
+
 function YieldsChart() {
-  const rows = [
-    ["International City", 8.93],
-    ["Dubai Sports City", 7.76],
-    ["Dubai South", 7.21],
-    ["Arjan", 6.95],
-    ["JLT", 6.58],
-    ["Dubai Marina", 5.51],
-    ["Downtown", 5.1],
-    ["Palm Jumeirah", 4.58],
-  ] as const;
   const max = 9.5;
   return (
     <div>
@@ -168,7 +170,7 @@ function YieldsChart() {
             avg 6.66%
           </span>
         </div>
-        {rows.map(([name, v], i) => (
+        {YIELDS.map(([name, v], i) => (
           <div key={name} className="flex items-center gap-2 text-[11.5px]">
             <span className="w-[7.5rem] shrink-0 truncate text-ink/65">
               {name}

@@ -106,7 +106,7 @@ export default function FindProperty() {
   return (
     <section
       ref={ref}
-      id="buyers"
+      id="investors"
       className="relative bg-[#f7f3ec] md:h-[280svh]"
       style={{ "--p": 0 } as React.CSSProperties}
     >
@@ -137,7 +137,7 @@ export default function FindProperty() {
               className="scrub scrub-fade t-eyebrow flex items-center gap-4 text-brown"
               style={w(0.04, 0.12)}
             >
-              For buyers &amp; investors
+              For investors
               <span
                 className="scrub h-px w-14 origin-left bg-brown/40"
                 style={w(0.08, 0.12, { transform: "scaleX(var(--e))" })}

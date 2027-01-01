@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { APP_URL, PRIVACY_URL, SIGNUP_URL, TERMS_URL } from "@/lib/site";
 
 // Board section 08: brand + one-line description left, three link columns right, legal bar below.
@@ -9,19 +10,18 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      ["Our data", "#why"],
-      ["See example answers", "#research"],
+      ["Our data", "/#why"],
+      ["See example answers", "/#research"],
       ["AskACOT", `${APP_URL}/property-intelligence`],
-      ["For buyers", "#buyers"],
+      ["Sign in", `${APP_URL}/login`],
     ],
   },
   {
     title: "Solutions",
     links: [
-      ["Investors", "#role-investors"],
-      ["Brokers", "#role-brokers"],
-      ["Agencies", "#role-agencies"],
-      ["Sign in", `${APP_URL}/login`],
+      ["Investors", "/solutions/investors"],
+      ["Brokers", "/solutions/brokers"],
+      ["Agencies", "/solutions/agencies"],
     ],
   },
   {
@@ -40,8 +40,8 @@ export default function Footer() {
       <div className="mx-auto max-w-[1840px] rounded-[28px] border border-brown/10 bg-white/55 md:rounded-[36px]">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-12 pt-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)] md:px-10 md:pt-16">
           <div className="md:border-r md:border-brown/10 md:pr-12">
-            <a
-              href="#"
+            <Link
+              href="/"
               aria-label="ACOT home"
               className="flex items-center gap-3"
             >
@@ -55,13 +55,15 @@ export default function Footer() {
                 <br />
                 INTELLIGENCE
               </span>
-            </a>
+            </Link>
             <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-ink/65">
               AskACOT is a Dubai property research tool by ACOT, turning
               official records and market data into clear answers with sources.
             </p>
             <a
               href={`${APP_URL}/property-intelligence`}
+              target="_blank"
+              rel="noopener"
               className="group mt-7 inline-flex items-center gap-2 rounded-full bg-brown py-2.5 pl-5 pr-4 text-[14px] font-medium text-cream transition-colors hover:bg-brown-dark"
             >
               Try 5 questions free
@@ -84,16 +86,16 @@ export default function Footer() {
                 <ul className="mt-4 space-y-3">
                   {c.links.map(([label, href]) => (
                     <li key={label}>
-                      <a
+                      <Link
                         href={href}
-                        {...(href.startsWith("https://") &&
-                        !href.startsWith(APP_URL)
+                        {...(href.includes("/property-intelligence") ||
+                        (href.startsWith("https://") && !href.startsWith(APP_URL))
                           ? { target: "_blank", rel: "noreferrer" }
                           : {})}
                         className="text-[14px] text-ink/60 transition-colors hover:text-brown"
                       >
                         {label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

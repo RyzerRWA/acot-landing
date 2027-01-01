@@ -1,15 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
-  ChartNoAxesColumn,
   Handshake,
   House,
   Layers,
   Play,
 } from "lucide-react";
-import { APP_URL, SIGNUP_URL } from "@/lib/site";
+import { APP_URL } from "@/lib/site";
 
 // Board section 07: "Built for your role" + the closing "AskACOT" call to action, in one rounded
 // card on the cream page.
@@ -18,36 +18,28 @@ import { APP_URL, SIGNUP_URL } from "@/lib/site";
 
 const ROLES = [
   {
-    id: "role-buyers",
-    icon: House,
-    title: "Buyers",
-    body: "See what similar homes sold for before you offer.",
-    cta: "See buyer tools",
-    href: "#buyers",
-  },
-  {
     id: "role-investors",
-    icon: ChartNoAxesColumn,
+    icon: House,
     title: "Investors",
-    body: "Compare gross yields, community by community.",
-    cta: "See yield data",
-    href: "#research",
+    body: "Check what homes sold for, and what the rent leaves after costs.",
+    cta: "See investor tools",
+    href: "/solutions/investors",
   },
   {
     id: "role-brokers",
     icon: Handshake,
     title: "Brokers",
     body: "Get investor leads and track your deals in one CRM.",
-    cta: "Join as a broker",
-    href: SIGNUP_URL,
+    cta: "See broker tools",
+    href: "/solutions/brokers",
   },
   {
     id: "role-agencies",
     icon: Layers,
     title: "Agencies",
     body: "One plan for your brokerage, with seats for your brokers.",
-    cta: "Create agency account",
-    href: SIGNUP_URL,
+    cta: "See agency tools",
+    href: "/solutions/agencies",
   },
 ];
 
@@ -112,7 +104,7 @@ export default function Roles() {
             </span>
           </h2>
 
-          <ul className="mt-12 grid gap-3 text-left sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-4">
+          <ul className="mt-12 grid gap-3 text-left md:mt-16 md:grid-cols-3 lg:gap-4">
             {ROLES.map((r, i) => (
               <li
                 key={r.title}
@@ -120,7 +112,7 @@ export default function Roles() {
                 className="c-rise scroll-mt-24"
                 style={d(0.45 + i * 0.08)}
               >
-                <a
+                <Link
                   href={r.href}
                   className="group flex h-full flex-col justify-between gap-4 rounded-3xl border border-white/80 bg-white/65 p-5 shadow-[0_18px_40px_-28px_rgba(111,75,57,0.45)] backdrop-blur-md transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:bg-white/85 hover:shadow-[0_26px_50px_-28px_rgba(111,75,57,0.55)] md:p-6"
                 >
@@ -143,7 +135,7 @@ export default function Roles() {
                       <ArrowRight className="size-3.5" />
                     </span>
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -174,7 +166,7 @@ export default function Roles() {
             style={d(1)}
           >
             <a
-              href={`${APP_URL}/property-intelligence`}
+              href={`${APP_URL}/property-intelligence`} target="_blank" rel="noopener"
               className="c-sheen group inline-flex items-center gap-3 rounded-full bg-brown py-4 pl-8 pr-7 text-[16px] font-medium text-cream shadow-[0_14px_30px_-12px_rgba(111,75,57,0.6)] transition-colors hover:bg-brown-dark"
               style={d(1)}
             >

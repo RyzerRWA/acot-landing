@@ -1,10 +1,7 @@
-import { ArrowRight, Search } from "lucide-react";
-import { APP_URL } from "@/lib/site";
+import AskForm from "./AskForm";
+import { ORB_VIDEO } from "@/lib/media";
 
 // Board hero: left-aligned headline + search (fastshot entrance), glass orb video on the right (nexa-talent).
-const VIDEO =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260819_204159_7ff9da7a-093f-40db-b983-daea542669ab.mp4";
-
 const delay = (s: number) => ({ animationDelay: `${s}s` });
 
 export default function Hero() {
@@ -12,7 +9,7 @@ export default function Hero() {
     <section className="relative flex min-h-svh w-full flex-col overflow-hidden bg-[#f1eff6]">
       {/* orb sits right of the copy on desktop; the video's left edge fades into the page */}
       <video
-        src={VIDEO}
+        src={ORB_VIDEO}
         autoPlay
         muted
         loop
@@ -37,34 +34,7 @@ export default function Hero() {
           Sale prices, rents and yields for Dubai, with sources.
         </p>
 
-        <form
-          action={`${APP_URL}/property-intelligence`}
-          method="get"
-          className="e-panel mt-8 flex w-full max-w-[520px] items-center gap-3 rounded-full bg-white/85 py-2 pr-2 pl-5 shadow-[0_18px_50px_rgba(26,26,46,0.12)] ring-1 ring-ink/5 backdrop-blur-xl will-change-[transform,opacity]"
-          style={delay(0.62)}
-        >
-          <Search className="e-populate h-5 w-5 shrink-0 text-ink/70" style={delay(0.88)} aria-hidden />
-          <label htmlFor="q" className="sr-only">
-            Ask about Dubai property
-          </label>
-          <input
-            id="q"
-            name="q"
-            required
-            autoComplete="off"
-            placeholder="Ask about prices, rents or yields in Dubai"
-            className="e-populate min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink/55 sm:text-base"
-            style={delay(0.88)}
-          />
-          <button
-            type="submit"
-            aria-label="Try AskACOT"
-            className="e-populate grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brown text-white shadow-[0_4px_14px_rgba(139,95,73,0.35)] transition hover:bg-brown-dark active:scale-95"
-            style={delay(0.94)}
-          >
-            <ArrowRight className="h-5 w-5" />
-          </button>
-        </form>
+        <AskForm placeholder="Ask about prices, rents or yields in Dubai" />
       </div>
     </section>
   );
